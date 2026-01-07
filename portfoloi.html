@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaoula El Manfalouti - Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    padding: 20px 0;
+    z-index: 999;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #f5d5d8;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+.navbar a:hover {
+    color: #f5d5d8;
+}
+
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 120px auto 0;
+    padding: 80px 40px;
+    min-height: calc(100vh - 120px);
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-content .subtitle {
+    font-size: 24px;
+    color: #f5d5d8;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.hero-content p {
+    color: #999;
+    font-size: 16px;
+    margin-bottom: 30px;
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #f5d5d8;
+    color: #0a0a0a;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(245, 213, 216, 0.3);
+}
+
+.btn-primary:hover {
+    background: #e5c5c8;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(245, 213, 216, 0.4);
+}
+
+.contact-info {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #999;
+}
+
+.contact-item .icon {
+    color: #f5d5d8;
+    font-size: 18px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.hero-image img {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(245, 213, 216, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+    transform: rotateY(15deg) rotateX(5deg);
+}
+
+
+section {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-label {
+    color: #f5d5d8;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+
+.about-content {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h3 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #999;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    color: #666;
+    font-size: 14px;
+}
+
+.experience-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.experience-column h3 {
+    font-size: 24px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.experience-column h3::before {
+    content: '🎓';
+    font-size: 28px;
+}
+
+.experience-column:last-child h3::before {
+    content: '💼';
+}
+
+.experience-item {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 50px;
+    border-left: 2px solid #2a2a2a;
+}
+
+.experience-item::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: #f5d5d8;
+    border-radius: 50%;
+    border: 3px solid #0a0a0a;
+}
+
+.experience-item h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.experience-item .subtitle {
+    color: #999;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.experience-item .date {
+    color: #f5d5d8;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.experience-item .date::before {
+    content: '📅';
+}
+
+
+.my-experience-wrapper {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 40px;
+}
+
+.experience-interactive {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 60px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.experience-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.role-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.role-card:hover {
+    border-color: #f5d5d8;
+    transform: translateX(5px);
+}
+
+.role-icon {
+    font-size: 36px;
+    color: #f5d5d8;
+    min-width: 50px;
+}
+
+.role-details {
+    flex: 1;
+}
+
+.role-details h3 {
+    font-size: 22px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.role-arrow {
+    color: #f5d5d8;
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.skills-display {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 400px;
+}
+
+.skills-group {
+    display: none;
+}
+
+#frontend-radio:checked ~ .my-experience-wrapper .skills-display #frontend-skills,
+#uiux-radio:checked ~ .my-experience-wrapper .skills-display #uiux-skills,
+#backend-radio:checked ~ .my-experience-wrapper .skills-display #backend-skills {
+    display: block;
+}
+
+#frontend-radio:checked ~ .my-experience-wrapper label[for="frontend-radio"],
+#uiux-radio:checked ~ .my-experience-wrapper label[for="uiux-radio"],
+#backend-radio:checked ~ .my-experience-wrapper label[for="backend-radio"] {
+    border-color: #f5d5d8;
+    background: #1f1f1f;
+}
+
+#frontend-radio:checked ~ .my-experience-wrapper label[for="frontend-radio"] .role-arrow,
+#uiux-radio:checked ~ .my-experience-wrapper label[for="uiux-radio"] .role-arrow,
+#backend-radio:checked ~ .my-experience-wrapper label[for="backend-radio"] .role-arrow {
+    transform: rotate(90deg);
+}
+
+.skill-item-new {
+    margin-bottom: 35px;
+}
+
+.skill-item-new:last-child {
+    margin-bottom: 0;
+}
+
+.skill-header-new {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.skill-name-new {
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.skill-percentage-new {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f5d5d8;
+}
+
+.skill-bar-new {
+    height: 12px;
+    background: #0a0a0a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-fill-new {
+    height: 100%;
+    background: #f5d5d8;
+    border-radius: 10px;
+    animation: fillBar 1s ease forwards;
+}
+
+@keyframes fillBar {
+    from {
+        width: 0;
+    }
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    margin-top: 50px;
+}
+
+.project-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #2a2a2a;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 50px rgba(245, 213, 216, 0.3);
+    border-color: #f5d5d8;
+}
+
+.project-image {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #333;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.1);
+}
+
+.project-info {
+    padding: 10px 0;
+}
+
+.project-info h3 {
+    font-size: 28px;
+    color: #f5d5d8;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.project-link {
+    color: #f5d5d8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.3s;
+}
+
+.project-link:hover {
+    gap: 10px;
+}
+
+
+.certificates-scroll {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 20px 0 30px;
+    scroll-behavior: smooth;
+}
+
+.certificates-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.certificates-scroll::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+
+.certificates-scroll::-webkit-scrollbar-thumb {
+    background: #f5d5d8;
+    border-radius: 10px;
+}
+
+.cert-card {
+    min-width: 280px;
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s;
+    text-decoration: none;
+    color: #fff;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    border-color: #f5d5d8;
+}
+
+.cert-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #2a2a2a;
+}
+
+.cert-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.cert-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 35px;
+    background: #1a1a1a;
+    border-radius: 50px;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid #2a2a2a;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    background: #f5d5d8;
+    border-color: #f5d5d8;
+    color: #0a0a0a;
+    transform: translateY(-3px);
+}
+
+.contact-card .icon {
+    font-size: 24px;
+}
+
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    border-top: 1px solid #1a1a1a;
+    margin-top: 100px;
+}
+
+footer form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto 30px;
+}
+
+footer input {
+    padding: 15px 20px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+}
+
+footer input[type="submit"] {
+    background: #f5d5d8;
+    color: #0a0a0a;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+footer input[type="submit"]:hover {
+    background: #e5c5c8;
+    transform: translateY(-2px);
+}
+
+
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: #0a0a0a;
+    text-decoration: none;
+    width: 50px;
+    height: 50px;
+    background: #f5d5d8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.lightbox .close:hover {
+    background: #e5c5c8;
+    transform: rotate(90deg);
+}
+
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar ul {
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 0 20px;
+    }
+    
+    .navbar a {
+        font-size: 13px;
+    }
+    
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .hero-content h1 {
+        font-size: 40px;
+    }
+    
+    .hero-content p {
+        max-width: 100%;
+    }
+    
+    .contact-info {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .stats {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .experience-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .experience-interactive {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar">
+    <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#qualifications">Qualifications</a></li>
+        <li><a href="#experience">Mon expérience</a></li>
+        <li><a href="#projects">Travaux récents</a></li>
+        <li><a href="#certificates">Certificats</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Salut, je suis Khaoula</h1>
+        <p class="subtitle">Développeuse Full Stack</p>
+        <p>
+            Je suis développeuse passionnée par les nouvelles technologies et la cybersécurité.
+            Je crée des expériences web modernes et sécurisées.
+        </p>
+        <a href="#about" class="btn-primary">En savoir plus sur moi</a>
+
+        <div class="contact-info">
+            <div class="contact-item">
+                <span class="icon">💬</span>
+                <span>Message</span>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📱</span>
+                <span>WhatsApp</span>
+            </div>
+            <div class="contact-item">
+                <span class="icon">📧</span>
+                <span>Email</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="photo.jpg" alt="Khaoula profile">
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-header">
+        <div class="section-label">Mon introduction</div>
+        <h2 class="section-title">À propos de moi</h2>
+    </div>
+    
+    <div class="about-content">
+        <div class="about-text">
+            <h3>Khaoula El Manfalouti, 20 ans</h3>
+            <p>Je suis développeuse passionnée par les nouvelles technologies. Actuellement, je poursuis mes études en cybersécurité, un domaine qui m'intéresse particulièrement pour la protection des systèmes et des données. Curieuse, motivée et toujours en quête d'apprentissage, j'aime relever de nouveaux défis et améliorer continuellement mes compétences techniques.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <h4>Expérience</h4>
+                    <p>3+ Years</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Réalisés</h4>
+                    <p>15+ Projects</p>
+                </div>
+            </div>
+            
+            <a href="#contact" class="btn-primary">💬 Me contacter</a>
+        </div>
+    </div>
+</section>
+
+<section id="qualifications">
+    <div class="section-header">
+        <div class="section-label">Mon parcours</div>
+        <h2 class="section-title">Qualifications</h2>
+    </div>
+    
+    <div class="experience-container">
+        <div class="experience-column">
+            <h3>Formation</h3>
+            
+            <div class="experience-item">
+                <h4>EST Fkih Ben Salah</h4>
+                <p class="subtitle">Licence Cybersécurité</p>
+                <p class="date">2025 - 2026</p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>Formation Cybersécurité</h4>
+                <p class="subtitle">Certification en Sécurité des Systèmes</p>
+                <p class="date">2025 - 2026</p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>Diplôme Full Stack</h4>
+                <p class="subtitle">Diplôme de développement digital (Full Stack) à l'ISTA Souk Sebt.</p>
+                <p class="date">2023 - 2025</p>
+            </div>
+        </div>
+        
+        <div class="experience-column">
+            <h3>Expérience</h3>
+            
+            <div class="experience-item">
+                <h4>COSUMAR</h4>
+                <p class="subtitle">Stage d'un mois à COSUMAR.</p>
+                <p class="date">Juil 2025 - Août 2025</p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>ONEE</h4>
+                <p class="subtitle">Stage d'un mois à l'Office National de l'Électricité et de l'Eau potable (ONEE).</p>
+                <p class="date">Mars 2025 - Avr 2025</p>
+            </div>
+            
+            <div class="experience-item">
+                <h4>AMBASSADEURS CO</h4>
+                <p class="subtitle">Stage de 8 mois a la gestion d'un etablissement d'enseignement (Ambassadeurs CO).</p>
+                <p class="date">Mars 2024 - Oct 2024</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<input type="radio" id="frontend-radio" name="role" checked>
+<input type="radio" id="uiux-radio" name="role">
+<input type="radio" id="backend-radio" name="role">
+
+<div class="my-experience-wrapper" id="experience">
+    <div class="section-header">
+        <div class="section-label">Mes compétences</div>
+        <h2 class="section-title">Mon expérience</h2>
+    </div>
+
+    <div class="experience-interactive">
+        <div class="experience-roles">
+            <label for="frontend-radio" class="role-card">
+                
+                <div class="role-details">
+                    <h3>Développeuse Frontend</h3>
+                </div>
+                <div class="role-arrow">▶</div>
+            </label>
+
+            <label for="uiux-radio" class="role-card">
+                
+                <div class="role-details">
+                    <h3>Design UI / UX</h3>
+                </div>
+                <div class="role-arrow">▶</div>
+            </label>
+
+            <label for="backend-radio" class="role-card">
+               
+                <div class="role-details">
+                    <h3>Développeuse Backend</h3>
+                </div>
+                <div class="role-arrow">▶</div>
+            </label>
+        </div>
+
+        <div class="skills-display">
+            <div id="frontend-skills" class="skills-group">
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">HTML</span>
+                        <span class="skill-percentage-new">90%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">CSS</span>
+                        <span class="skill-percentage-new">80%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">JavaScript</span>
+                        <span class="skill-percentage-new">70%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:70%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">React</span>
+                        <span class="skill-percentage-new">70%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:70%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="uiux-skills" class="skills-group">
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">Figma</span>
+                        <span class="skill-percentage-new">90%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">PhotoShop</span>
+                        <span class="skill-percentage-new">50%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="backend-skills" class="skills-group">
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">PHP</span>
+                        <span class="skill-percentage-new">60%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:60%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">Python</span>
+                        <span class="skill-percentage-new">80%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item-new">
+                    <div class="skill-header-new">
+                        <span class="skill-name-new">MySQL</span>
+                        <span class="skill-percentage-new">70%</span>
+                    </div>
+                    <div class="skill-bar-new">
+                        <div class="skill-fill-new" style="width:70%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="projects">
+    <div class="section-header">
+        <div class="section-label">Mon portfolio</div>
+        <h2 class="section-title">Travaux récents</h2>
+    </div>
+    
+    <div class="projects-grid">
+        <div class="project-card">
+           
+            <div class="project-info">
+                <h3>Projet 1</h3>
+                <p>Plateforme de Blogging - Une plateforme moderne pour partager des articles et du contenu.</p>
+                <a href="project1.html" class="project-link">Voir le projet →</a>
+            </div>
+        </div>
+        
+        <div class="project-card">
+          
+            <div class="project-info">
+                <h3>Projet 2</h3>
+                <p>Recherche de médicaments - Application de recherche et d'information sur les médicaments.</p>
+                <a href="project2.html" class="project-link">Voir le projet →</a>
+            </div>
+        </div>
+        
+        <div class="project-card">
+           
+            <div class="project-info">
+                <h3>Projet 3</h3>
+                <p>Système de gestion ONEE - Solution de gestion pour l'Office National de l'Électricité et de l'Eau.</p>
+                <a href="project3.html" class="project-link">Voir le projet →</a>
+            </div>
+             </div>
+             <div class="project-card">
+           
+            <div class="project-info">
+                <h3>Projet 4</h3>
+                <p>Attaque par Lien Symbolique (Symlink Attack) sous Linux</p>
+                <a href="project4.html" class="project-link">Voir le projet →</a>
+            </div>
+       
+    </div>
+</section>
+
+<section id="certificates">
+    <div class="section-header">
+        <div class="section-label">Mon portfolio</div>
+        <h2 class="section-title">Certificats</h2>
+    </div>
+    
+    <div class="certificates-scroll">
+        <a href="#cert1" class="cert-card">
+            <img src="cartaficate/p1.jpeg" class="cert-image" alt="Certificat 1">
+            <div class="cert-info">
+                <h3>Certificat 1</h3>
+            </div>
+        </a>
+        <a href="#cert2" class="cert-card">
+            <img src="cartaficate/p2.jpeg" class="cert-image" alt="Certificat 2">
+            <div class="cert-info">
+                <h3>Certificat 2</h3>
+            </div>
+        </a>
+        <a href="#cert3" class="cert-card">
+            <img src="cartaficate/p3.jpeg" class="cert-image" alt="Certificat 3">
+            <div class="cert-info">
+                <h3>Certificat 3</h3>
+            </div>
+        </a>
+        <a href="#cert4" class="cert-card">
+            <img src="cartaficate/p4.jpg" class="cert-image" alt="Certificat 4">
+            <div class="cert-info">
+                <h3>Certificat 4</h3>
+            </div>
+        </a>
+        <a href="#cert5" class="cert-card">
+            <img src="cartaficate/p5.jpg" class="cert-image" alt="Certificat 5">
+            <div class="cert-info">
+                <h3>Certificat 5</h3>
+            </div>
+        </a>
+        <a href="#cert6" class="cert-card">
+            <img src="cartaficate/p6.jpg" class="cert-image" alt="Certificat 6">
+            <div class="cert-info">
+                <h3>Certificat 6</h3>
+            </div>
+        </a>
+        <a href="#cert7" class="cert-card">
+            <img src="cartaficate/p7.jpg" class="cert-image" alt="Certificat 7">
+            <div class="cert-info">
+                <h3>Certificat 7</h3>
+            </div>
+        </a>
+    </div>
+</section>
+
+<div id="cert1" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p1.jpeg" alt="Certificat 1">
+</div>
+<div id="cert2" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p2.jpeg" alt="Certificat 2">
+</div>
+<div id="cert3" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p3.jpeg" alt="Certificat 3">
+</div>
+<div id="cert4" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p4.jpg" alt="Certificat 4">
+</div>
+<div id="cert5" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p5.jpg" alt="Certificat 5">
+</div>
+<div id="cert6" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p6.jpg" alt="Certificat 6">
+</div>
+<div id="cert7" class="lightbox">
+    <a href="#" class="close">×</a>
+    <img src="cartaficate/p7.jpg" alt="Certificat 7">
+</div>
+
+<section id="contact">
+    <div class="section-header">
+        <div class="section-label">Entrer en contact</div>
+        <h2 class="section-title">Contact</h2>
+    </div>
+    
+    <div class="contact-grid">
+        <a href="mailto:khawlael247@gmail.com" class="contact-card">
+            <span class="icon">📧</span>
+            <span>khawlael@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/khaoula-el-manfalouti-06b77432b/" target="_blank" class="contact-card">
+            <span class="icon">💼</span>
+            <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/khawla42" target="_blank" class="contact-card">
+            <span class="icon">💻</span>
+            <span>GitHub</span>
+        </a>
+        <a href="https://wa.me/212654321349" target="_blank" class="contact-card">
+            <span class="icon">📱</span>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+</section>
+
+<footer>
+    <form>
+        <input type="email" placeholder="Votre Email" required>
+        <input type="text" placeholder="Votre message" required>
+        <input type="submit" value="Envoyer">
+    </form>
+    <p>© 2026 - El Manfalouti Khaoula. Tous droits réservés.</p>
+</footer>
+
+</body>
+</html>
